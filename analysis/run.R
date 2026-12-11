@@ -19,8 +19,14 @@ record_summary <- summarize_records(occurrences)
 dir.create("outputs", showWarnings = FALSE)
 readr::write_csv(record_summary, "outputs/record_summary.csv", na = "")
 
+spread <- summarize_spread(occurrences)
+spread_fit <- fit_spread(spread)
+
 
 # 4. Plot, and save the figure to outputs/
+spread_plot <- plot_spread(spread, spread_fit)
+ggplot2::ggsave("outputs/spread.png", spread_plot,
+                width = 6, height = 4, dpi = 300, bg = "white")
 
 
 # 5. Render the manuscript draft

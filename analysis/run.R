@@ -15,6 +15,9 @@ occurrences <- clean_occurrences("data-raw/occurrences.csv")
 
 
 # 3. Analyse
+record_summary <- summarize_records(occurrences)
+dir.create("outputs", showWarnings = FALSE)
+readr::write_csv(record_summary, "outputs/record_summary.csv", na = "")
 
 
 # 4. Plot, and save the figure to outputs/

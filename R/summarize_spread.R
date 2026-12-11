@@ -13,13 +13,14 @@
 #'   [clean_occurrences()], with a `year` column and the column named by
 #'   `watershed`.
 #' @param watershed Name of the column identifying the watershed, such as
-#'   `"huc8"` (the default), `"huc10"` or `"huc12"`.
+#'   `"hybas_id"` (HydroBASINS, the default), `"huc8"`, `"huc10"` or
+#'   `"huc12"`.
 #'
 #' @return A tibble with one row per year and columns `year`,
 #'   `new_watersheds` (watersheds first reached that year) and `watersheds`
 #'   (watersheds reached by the end of that year).
 #' @export
-summarize_spread <- function(occurrences, watershed = "huc8") {
+summarize_spread <- function(occurrences, watershed = "hybas_id") {
   stopifnot(watershed %in% names(occurrences))
 
   ws <- occurrences[[watershed]]

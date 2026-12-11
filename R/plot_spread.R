@@ -9,12 +9,15 @@
 #' @param fit The fitted logistic model, as returned by [fit_spread()].
 #' @param point_colour Colour of the points (reported watersheds).
 #' @param line_colour Colour of the fitted curve.
+#' @param watershed_label Name of the watershed unit, shown in the subtitle.
+#'   Should match the `watershed` used in [summarize_spread()].
 #'
 #' @return A ggplot object.
 #' @export
 plot_spread <- function(spread, fit,
                         point_colour = "#666666",
-                        line_colour = "#257de0") {
+                        line_colour = "#257de0",
+                        watershed_label = "HydroBASINS") {
   curve <- data.frame(year = seq(min(spread$year), max(spread$year),
                                  by = 0.1))
   curve$watersheds <- stats::predict(fit, newdata = curve)
@@ -42,7 +45,8 @@ plot_spread <- function(spread, fit,
                                 expand = ggplot2::expansion(mult = c(0, 0.05))) +
     ggplot2::labs(
       title = "Watersheds with a round goby record, by year",
-      subtitle = "Cumulative HUC8 watersheds reported by the end of each year",
+      subtitle = paste("Cumulative", watershed_label,
+                       "watersheds reported by the end of each year"),
       x = "Year", y = "Watersheds reached",
       caption = paste("Reported records only.", max(spread$year),
                       "may be a partial year.")
